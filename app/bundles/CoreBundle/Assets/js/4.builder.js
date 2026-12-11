@@ -132,6 +132,7 @@ Mautic.initSelectTheme = function(themeField) {
     var isNew = Mautic.isNewEntity('#page_sessionId, #emailform_sessionId');
     Mautic.showChangeThemeWarning = true;
     Mautic.builderTheme = themeField.val();
+    mQuery('#custom-html-row, #advanced-tab, #dynamic-content-tab').toggleClass('hidden', Mautic.builderTheme !== 'mautic_code_mode');
 
     if (isNew) {
         Mautic.showChangeThemeWarning = false;
@@ -148,7 +149,6 @@ Mautic.initSelectTheme = function(themeField) {
             var currentLink = mQuery(this);
             var theme = currentLink.attr('data-theme');
             var isCodeMode = (theme === 'mautic_code_mode');
-            Mautic.builderTheme = theme;
 
             if (Mautic.showChangeThemeWarning && customHtml.val().length) {
                 if (!isCodeMode) {
@@ -168,6 +168,8 @@ Mautic.initSelectTheme = function(themeField) {
 
             // Set the theme field value
             themeField.val(theme);
+            Mautic.builderTheme = theme;
+            mQuery('#custom-html-row, #advanced-tab, #dynamic-content-tab').toggleClass('hidden', !isCodeMode);
 
             // Code Mode
             if (isCodeMode) {
